@@ -30,6 +30,8 @@ import {
   reparseStatements,
   runDecisionEngine,
   finalApproveApplication,
+  getDecisionNotice,
+  rejectApplication,
   setIncomeOverride,
 } from "@/app/actions/handson/all/lending/decision_engine";
 import { shareLoanQuote } from "@/app/templates/lending/loanQuoteImage";
@@ -102,7 +104,23 @@ export default function LoanApplicationDetails({
     const res = await finalApproveApplication(params.id);
     if (res.success) {
       setData((d: any) => (d ? { ...d, status: "Approved", pre_approved: 0 } : d));
+      setNotice(res.data?.notice ?? null);
       toast.success("Approved", { id: toastId });
+    } else {
+      toast.error(res.message, { id: toastId });
+    }
+  };
+
+  // Staff decline with the reason the applicant reads on the notice.
+  const reject = async () => {
+    const reason = window.prompt("Reason the applicant will read")?.trim();
+    if (!reason) return;
+    const toastId = toast.loading("Rejecting...");
+    const res = await rejectApplication(params.id, reason);
+    if (res.success) {
+      setData((d: any) => (d ? { ...d, status: "Rejected", pre_approved: 0 } : d));
+      setNotice(res.data?.notice ?? null);
+      toast.success("Rejected", { id: toastId });
     } else {
       toast.error(res.message, { id: toastId });
     }
@@ -164,6 +182,10 @@ export default function LoanApplicationDetails({
     getSessionCurrency().then((c) => setCurrency(c));
     fetchDocuments();
     fetchStatements();
+    // The stored notice, so the share button is back when the page reopens.
+    getDecisionNotice(params.id).then((res) => {
+      if (res.success) setNotice(res.data?.notice ?? null);
+    });
   }, [params.id]);
 
   if (loading)
@@ -399,7 +421,11 @@ export default function LoanApplicationDetails({
                  )}
 
                <div className="space-x-3">
-                 <button className="px-4 py-2 border border-gray-300 bg-white text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors">
+                 <button
+                   onClick={reject}
+                   disabled={["Rejected", "Cancelled", "Disbursed"].includes(data?.status)}
+                   className="px-4 py-2 border border-gray-300 bg-white text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                 >
                    {t('common.reject')}
                  </button>
                  {data?.pre_approved && data?.status === "Submitted" ? (
