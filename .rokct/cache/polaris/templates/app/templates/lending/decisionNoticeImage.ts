@@ -18,6 +18,11 @@
 // result.notice) as a 1080x1350 PNG: the 4:5 portrait size WhatsApp shows
 // uncropped. Drawn on a canvas in the browser, so no server round trip.
 
+import {
+  polarisDisplay,
+  polarisSans,
+} from "@/components/custom/landing/polaris-fonts";
+
 export interface DecisionNotice {
   decision: string;
   status: string;
@@ -31,17 +36,29 @@ export interface DecisionNotice {
 export const W = 1080;
 export const H = 1350;
 export const PAD = 88;
+
+// The customer share card's palette (pine and lime, PolarisBrand in
+// polaris_brand_colors.dart and PolarisShareCard), so the admin's notice and
+// the customer's card read as one family (Ray, 2026-12-12). A soft red is kept
+// for the "Not approved" pill only.
 export const COLORS = {
-  bg: "#0f1a2e",
-  ink: "#f1f4f9",
-  muted: "#a9b8cf",
-  line: "#24365a",
-  accent: "#f2c94c",
-  declined: "#ff8a7a",
-  approved: "#6fdc9a",
-  review: "#f2c94c",
+  bg: "#0b1f1a", // pine
+  ink: "#f3f8f4", // pine ink on dark
+  muted: "#9db8ae", // secondary text
+  line: "#255548", // rules
+  accent: "#b8e05a", // lime: reason dots and the quote total
+  declined: "#ff8a7a", // soft red: the Not approved pill only
+  approved: "#b8e05a", // lime: the Approved pill
+  review: "#e3ae45", // brass: pending review
+  pillInk: "#13200a", // text on a lime or red pill
 };
-export const FONT = "Montserrat, 'Helvetica Neue', Arial, sans-serif";
+
+// The site's two faces (polaris-fonts.ts): Fraunces 600 upright is the
+// wordmark, Manrope is the body. next/font gives each a generated family name
+// with its @font-face already in the bundle, so the canvas draws the same
+// faces the site serves; the fallbacks are used only if a face is missing.
+export const DISPLAY_FONT = `${polarisDisplay.style.fontFamily}, "Times New Roman", serif`;
+export const FONT = `${polarisSans.style.fontFamily}, "Helvetica Neue", Arial, sans-serif`;
 
 export function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
   const lines: string[] = [];
@@ -78,17 +95,7 @@ export async function renderDecisionNoticePng(
   notice: DecisionNotice,
   brand = "Polaris",
 ): Promise<Blob> {
-  // Use the Supacharge logo face when the page can load it; the stack falls
-  // back to a system sans otherwise.
-  try {
-    await Promise.all([
-      document.fonts.load(`italic 900 76px Montserrat`),
-      document.fonts.load(`700 62px Montserrat`),
-      document.fonts.load(`500 36px Montserrat`),
-    ]);
-  } catch {
-    /* fallback fonts are fine */
-  }
+  await loadBrandFonts();
 
   const canvas = document.createElement("canvas");
   canvas.width = W;
@@ -100,7 +107,7 @@ export async function renderDecisionNoticePng(
   const width = W - PAD * 2;
 
   ctx.fillStyle = COLORS.ink;
-  ctx.font = `italic 900 76px ${FONT}`;
+  ctx.font = `600 76px ${DISPLAY_FONT}`;
   ctx.fillText(brand, PAD, 96);
 
   ctx.fillStyle = COLORS.muted;
@@ -119,12 +126,12 @@ export async function renderDecisionNoticePng(
         : COLORS.review;
   ctx.font = `700 32px ${FONT}`;
   const pill = ctx.measureText(notice.status).width + 60;
-  ctx.strokeStyle = statusColor;
-  ctx.lineWidth = 3;
+  // A filled pill, as the share card's: lime for an approval, soft red for a decline.
+  ctx.fillStyle = statusColor;
   ctx.beginPath();
   ctx.roundRect(PAD, y, pill, 66, 33);
-  ctx.stroke();
-  ctx.fillStyle = statusColor;
+  ctx.fill();
+  ctx.fillStyle = COLORS.pillInk;
   ctx.fillText(notice.status, PAD + 30, y + 16);
   y += 66 + 56;
 
@@ -173,14 +180,14 @@ export async function shareDecisionNotice(notice: DecisionNotice, fileName: stri
   return shareImage(blob, fileName, notice.headline);
 }
 
-// Load the Supacharge logo face when the page can; the stack falls back to a
-// system sans otherwise.
+// Wait for the wordmark (Fraunces 600) and the body (Manrope) faces before
+// drawing; the stack falls back to a system face if a load fails.
 export async function loadBrandFonts() {
   try {
     await Promise.all([
-      document.fonts.load(`italic 900 76px Montserrat`),
-      document.fonts.load(`700 62px Montserrat`),
-      document.fonts.load(`500 36px Montserrat`),
+      document.fonts.load(`600 76px ${DISPLAY_FONT}`),
+      document.fonts.load(`700 62px ${FONT}`),
+      document.fonts.load(`500 36px ${FONT}`),
     ]);
   } catch {
     /* fallback fonts are fine */
