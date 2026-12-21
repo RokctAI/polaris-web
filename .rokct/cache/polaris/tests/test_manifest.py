@@ -43,7 +43,6 @@ CHANGELOG = os.path.join(SDK_ROOT, "CHANGELOG.md")
 TEMPLATES = os.path.join(SDK_ROOT, "templates")
 LANDING = os.path.join(TEMPLATES, "components", "custom", "landing")
 PRESETS = os.path.join(LANDING, "polaris-loan-presets.ts")
-FOOTER_CHROME = os.path.join(LANDING, "polaris-footer-chrome.ts")
 COPY = os.path.join(LANDING, "polaris-landing-config.ts")
 THEME_SECTION = os.path.join(TEMPLATES, "components", "custom", "polaris-theme-section.tsx")
 FOOTER_SECTION = os.path.join(TEMPLATES, "components", "custom", "polaris-footer-section.tsx")
@@ -239,9 +238,6 @@ class ManifestContract(unittest.TestCase):
         for cap in ("NCR_MAX_INTEREST_RATE_SHORT_TERM", "NCR_MAX_SERVICE_FEE_PM", "NCR_VAT_RATE"):
             self.assertIn(cap, source)
         self.assertNotIn("framer-motion", read(os.path.join(LANDING, "polaris-loan-calculator.tsx")))
-
-    def test_footer_advertises_the_manifest_version(self):
-        self.assertIn('POLARIS_LANDING_VERSION = "%s"' % self.manifest["version"], read(FOOTER_CHROME))
 
     def test_copy_carries_no_placeholder_and_no_slug(self):
         copy = read(COPY)

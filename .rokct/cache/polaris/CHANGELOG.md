@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.15.0
+
+* feat(loans): the borrower asks for nothing (Ray 2026-12-20). The lender pays
+  the whole loan and marks it paid, so the Request payout button and
+  `requestPayout` (the `api.lending.request_payout` cmd) are gone. An accepted
+  loan's page reads "We are paying the loan into your bank account" until the
+  lender marks it paid; then it reads Paid out. Staff pages drop the "payout
+  requested" badge and fact. The landing, how-it-works and FAQ copy no longer
+  tell borrowers to ask for their payout. Afrikaans phrases updated.
+
 ## 1.14.0
 
 * feat(i18n): the landing, apply, loan and download pages read in Afrikaans

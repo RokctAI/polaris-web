@@ -60,6 +60,43 @@ export async function finalApproveApplication(applicationId: string) {
   }
 }
 
+export async function rejectApplication(
+  applicationId: string,
+  reason: string,
+) {
+  if (!applicationId)
+    return { success: false, message: "Application ID is required" };
+  if (!(await verifyLendingRole()))
+    return { success: false, message: "Unauthorized" };
+  try {
+    const data = await DecisionService.reject(applicationId, reason);
+    revalidatePath(`/handson/all/lending/application/${applicationId}`);
+    revalidatePath("/handson/all/lending/application");
+    return { success: true, data };
+  } catch (e: any) {
+    console.error("Reject failed:", e);
+    return {
+      success: false,
+      message: e?.message || "Could not reject the application",
+    };
+  }
+}
+
+export async function getDecisionNotice(applicationId: string) {
+  if (!(await verifyLendingRole()))
+    return { success: false, error: "Unauthorized" };
+  try {
+    const data = await DecisionService.getDecisionNotice(applicationId);
+    return { success: true, data };
+  } catch (e: any) {
+    console.error("Load decision notice failed:", e);
+    return {
+      success: false,
+      error: e?.message || "Failed to load the decision notice",
+    };
+  }
+}
+
 export async function getLoanQuote(applicationId: string) {
   if (!(await verifyLendingRole()))
     return { success: false, error: "Unauthorized" };

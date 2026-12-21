@@ -16,8 +16,9 @@
 
 
 // The answers a borrower gives on /loans/[id]: accept or decline the
-// contract, ask for the payout, cancel an undecided application. Each asks
-// once more before it acts, because none can be taken back.
+// contract, cancel an undecided application. Each asks once more before it
+// acts, because none can be taken back. The borrower never asks for the
+// payout: the lender pays the whole loan and marks it paid (Ray 2026-12-20).
 
 "use client";
 
@@ -29,27 +30,21 @@ import {
   acceptContract,
   cancelApplication,
   declineContract,
-  requestPayout,
 } from "@/app/actions/lending/borrower";
 
 import { tx } from "@/app/lib/i18n/phrases";
-type Action = "accept" | "decline" | "payout" | "cancel";
+export type LoanAction = "accept" | "decline" | "cancel";
 
-const ACTIONS: Record<Action, { label: string; confirm: string; run: (id: string) => ReturnType<typeof acceptContract> }> = {
+const ACTIONS: Record<LoanAction, { label: string; confirm: string; run: (id: string) => ReturnType<typeof acceptContract> }> = {
   accept: {
     label: "Accept the contract",
-    confirm: "Accept this contract? Once accepted, the loan is paid out to you.",
+    confirm: "Accept this contract? Once accepted, we pay the loan into your bank account.",
     run: acceptContract,
   },
   decline: {
     label: "Decline",
     confirm: "Decline this contract? The offer closes and you would need to apply again.",
     run: declineContract,
-  },
-  payout: {
-    label: "Request payout",
-    confirm: "Ask us to pay the money out to you?",
-    run: requestPayout,
   },
   cancel: {
     label: "Cancel application",
@@ -58,14 +53,14 @@ const ACTIONS: Record<Action, { label: string; confirm: string; run: (id: string
   },
 };
 
-export function LoanActions({ loanApplication, actions }: { loanApplication: string; actions: Action[] }) {
+export function LoanActions({ loanApplication, actions }: { loanApplication: string; actions: LoanAction[] }) {
   const router = useRouter();
-  const [busy, setBusy] = useState<Action | null>(null);
+  const [busy, setBusy] = useState<LoanAction | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   if (actions.length === 0) return null;
 
-  const run = async (action: Action) => {
+  const run = async (action: LoanAction) => {
     if (!window.confirm(ACTIONS[action].confirm)) return;
     setError(null);
     setBusy(action);
@@ -81,7 +76,7 @@ export function LoanActions({ loanApplication, actions }: { loanApplication: str
         {actions.map((action) => (
           <Button
             key={action}
-            variant={action === "accept" || action === "payout" ? "default" : "outline"}
+            variant={action === "accept" ? "default" : "outline"}
             disabled={busy !== null}
             onClick={() => run(action)}
           >

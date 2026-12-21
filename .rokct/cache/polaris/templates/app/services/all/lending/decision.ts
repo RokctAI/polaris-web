@@ -39,6 +39,37 @@ export class DecisionService {
     return response?.message;
   }
 
+  // Staff decline an application. `reason` is what the applicant reads on
+  // the decision notice (required). Returns {name, status, rejection_reason,
+  // notice}.
+  static async reject(
+    applicationId: string,
+    reason: string,
+    options?: ServiceOptions,
+  ) {
+    const response = await BaseService.call(
+      "api.lending.mark_application_as_rejected",
+      { loan_application: applicationId, reason },
+      options,
+    );
+    return response?.message;
+  }
+
+  // The latest applicant notice stored for an application (the engine's,
+  // or the final approved / declined one): {loan_application, status,
+  // notice}, notice null before the engine has run.
+  static async getDecisionNotice(
+    applicationId: string,
+    options?: ServiceOptions,
+  ) {
+    const response = await BaseService.call(
+      "api.lending.get_decision_notice",
+      { loan_application: applicationId },
+      options,
+    );
+    return response?.message;
+  }
+
   static async getLoanQuote(applicationId: string, options?: ServiceOptions) {
     const response = await BaseService.call(
       "api.lending.get_loan_quote",

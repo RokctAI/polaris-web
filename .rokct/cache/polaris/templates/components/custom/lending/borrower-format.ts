@@ -61,7 +61,7 @@ export const STATUS_WORDS: Record<string, { label: string; tone: "neutral" | "go
   Disbursed: {
     label: "Paid out",
     tone: "good",
-    line: "The money has been paid out.",
+    line: "We paid the loan into your bank account.",
   },
   Cancelled: {
     label: "Cancelled",
@@ -69,6 +69,15 @@ export const STATUS_WORDS: Record<string, { label: string; tone: "neutral" | "go
     line: "This application was cancelled.",
   },
 };
+
+/** An accepted loan that is not paid yet: the borrower waits; the lender pays and marks it paid (Ray 2026-12-20). */
+export const BEING_PAID_LINE = "You accepted the contract. We are paying the loan into your bank account, and this page shows it as paid out once it is in.";
+
+/** The line under the amount on /loans/[id]: the status line, or the being-paid line for an accepted Approved loan. */
+export function borrowerLine(status: string | null | undefined, contractStatus: string | null | undefined) {
+  if (status === "Approved" && contractStatus === "Accepted") return BEING_PAID_LINE;
+  return statusWords(status).line;
+}
 
 export function statusWords(status: string | null | undefined) {
   return (

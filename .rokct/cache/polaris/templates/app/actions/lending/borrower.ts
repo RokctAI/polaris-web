@@ -137,14 +137,6 @@ export async function declineContract(loanApplication: string): Promise<Result<n
   }, "We could not record your answer. Refresh the page and try again.");
 }
 
-export async function requestPayout(loanApplication: string): Promise<Result<null>> {
-  return attempt(async () => {
-    await BorrowerService.requestPayout(loanApplication);
-    revalidatePath(`/loans/${loanApplication}`);
-    return null;
-  }, "We could not request the payout. Refresh the page and try again.");
-}
-
 export async function cancelApplication(loanApplication: string): Promise<Result<null>> {
   return attempt(async () => {
     await BorrowerService.cancel(loanApplication);

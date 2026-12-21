@@ -20,6 +20,7 @@
 
 import {
   COLORS,
+  DISPLAY_FONT,
   FONT,
   H,
   PAD,
@@ -55,7 +56,7 @@ export async function renderLoanQuotePng(
   const width = W - PAD * 2;
 
   ctx.fillStyle = COLORS.ink;
-  ctx.font = `italic 900 76px ${FONT}`;
+  ctx.font = `600 76px ${DISPLAY_FONT}`;
   ctx.fillText(brand, PAD, 96);
 
   ctx.fillStyle = COLORS.muted;
