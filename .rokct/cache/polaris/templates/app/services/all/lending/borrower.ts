@@ -47,7 +47,6 @@ export interface BorrowerApplication extends BorrowerApplicationRow {
   monthly_expenses?: number | null;
   contract_status?: string | null;
   contract_responded_on?: string | null;
-  payout_requested_on?: string | null;
 }
 
 export interface ActiveLoan {
@@ -130,12 +129,6 @@ export class BorrowerService {
 
   static declineContract(loanApplication: string) {
     return lending<{ contract_status: string }>("decline_loan_contract", {
-      loan_application: loanApplication,
-    });
-  }
-
-  static requestPayout(loanApplication: string) {
-    return lending<{ status: string }>("request_payout", {
       loan_application: loanApplication,
     });
   }

@@ -217,7 +217,7 @@ export function UiLoanStatus({ className = "" }: { className?: string }) {
     { state: "done", when: "Today", title: "Application sent" },
     { state: "pending", when: "Now", title: "In review", note: "When we have decided, your offer is on this page." },
     { state: "todo", when: "Then", title: "Accept your contract" },
-    { state: "todo", when: "Then", title: "Ask for your payout" },
+    { state: "todo", when: "Then", title: "Paid into your bank account" },
     { state: "todo", when: "Due date", title: "Collected by DebiCheck", note: "By DebiCheck, from the account you choose at your bank." },
   ];
   return (

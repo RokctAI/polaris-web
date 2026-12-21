@@ -224,8 +224,8 @@ export default function LoanApplicationDetails({
     },
     {
       // What the client did with the contract the app shows them after
-      // approval (api.lending.accept_loan_contract / decline_loan_contract),
-      // and whether they asked for the payout (api.lending.request_payout).
+      // approval (api.lending.accept_loan_contract / decline_loan_contract).
+      // The client never asks for the payout: staff mark the loan paid.
       title: "Contract",
       items: [
         {
@@ -233,7 +233,6 @@ export default function LoanApplicationDetails({
           value: <ContractBadge status={data.contract_status} applicationStatus={data.status} />,
         },
         { label: "Answered on", value: whenText(data.contract_responded_on) },
-        { label: "Payout requested", value: whenText(data.payout_requested_on) },
       ],
     },
   ];

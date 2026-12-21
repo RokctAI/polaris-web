@@ -120,7 +120,7 @@ export const POLARIS_LANDING_CONFIG = {
       },
       {
         title: "Your contract, your call",
-        text: "Once we approve, your contract is on the page to read. Accept it or decline it there, and ask for your payout from the same place.",
+        text: "Once we approve, your contract is on the page to read. Accept it or decline it there. Once you accept, we pay the loan into your bank account.",
       },
     ],
     /** The one picture of this screen: a month as the statement reader sees it. */
@@ -165,7 +165,7 @@ export const POLARIS_LANDING_CONFIG = {
     note: "Stop at any step and your application waits for you; pick it up again from your loans page.",
     /** When each step is done with, in the borrower's terms. */
     when: ["About two minutes", "One minute", "Two uploads", "When we have decided"],
-    next: "After the fourth step you ask for your payout from your loan's page, and the money follows.",
+    next: "After the fourth step we decide. Accept your contract on your loan's page and we pay the loan into your bank account.",
   },
 
   costs: {
@@ -230,7 +230,7 @@ export const POLARIS_LANDING_CONFIG = {
       {
         question: "What happens once I am approved?",
         answer:
-          "Your contract appears on your loan's page. Read it, then accept it or decline it there. Once you accept, you ask for your payout from the same page and follow the loan from it.",
+          "Your contract appears on your loan's page. Read it, then accept it or decline it there. Once you accept, we pay the loan into your bank account. Follow the loan from the same page.",
       },
     ] satisfies PolarisFaqItem[],
   },

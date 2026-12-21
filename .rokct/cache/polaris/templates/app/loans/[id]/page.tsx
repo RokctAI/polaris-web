@@ -16,9 +16,11 @@
 
 
 // /loans/[id]: one of the borrower's applications. Where it stands, the
-// contract to accept or decline once approved, the payout request once paid
-// out, the documents, and cancelling while nobody has decided yet. The
-// backend answers "not found" for anyone else's application.
+// contract to accept or decline once approved, the documents, and cancelling
+// while nobody has decided yet. An accepted loan reads as being paid by the
+// lender until the lender marks it paid (Ray 2026-12-20: the borrower asks
+// for nothing). The backend answers "not found" for anyone else's
+// application.
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,9 +32,9 @@ import {
   type LoanContract,
 } from "@/app/services/all/lending/borrower";
 import { ApplicationStatus } from "@/components/custom/lending/application-status";
-import { day, money, statusWords } from "@/components/custom/lending/borrower-format";
+import { borrowerLine, day, money } from "@/components/custom/lending/borrower-format";
 import { DocumentChecklist } from "@/components/custom/lending/document-checklist";
-import { LoanActions } from "@/components/custom/lending/loan-actions";
+import { LoanActions, type LoanAction } from "@/components/custom/lending/loan-actions";
 
 import t from "@/app/lib/i18n";
 import { tx } from "@/app/lib/i18n/phrases";
@@ -62,9 +64,8 @@ export default async function LoanPage({ params }: { params: Promise<{ id: strin
   const currency = application.currency || access?.currency;
   const answered = application.contract_status === "Accepted" || application.contract_status === "Declined";
 
-  const actions: ("accept" | "decline" | "payout" | "cancel")[] = [];
+  const actions: LoanAction[] = [];
   if (status === "Approved" && !answered) actions.push("accept", "decline");
-  if (status === "Disbursed" && !application.payout_requested_on) actions.push("payout");
   if (status === "Draft" || status === "Submitted") actions.push("cancel");
 
   return (
@@ -77,7 +78,7 @@ export default async function LoanPage({ params }: { params: Promise<{ id: strin
           <h1 className="text-2xl font-semibold">{money(application.loan_amount, currency)}</h1>
           <ApplicationStatus status={status} />
         </div>
-        <p className="text-muted-foreground">{tx(statusWords(status).line)}</p>
+        <p className="text-muted-foreground">{tx(borrowerLine(status, application.contract_status))}</p>
       </div>
 
       <dl className="grid grid-cols-1 gap-3 rounded-lg border border-border p-4 sm:grid-cols-3">
@@ -86,7 +87,6 @@ export default async function LoanPage({ params }: { params: Promise<{ id: strin
         <Fact term="Loan" value={application.loan_product || "—"} />
         {application.contract_status && <Fact term="Your answer" value={application.contract_status} />}
         {application.contract_responded_on && <Fact term="Answered on" value={day(application.contract_responded_on)} />}
-        {application.payout_requested_on && <Fact term="Payout requested" value={day(application.payout_requested_on)} />}
       </dl>
 
       {contract && (

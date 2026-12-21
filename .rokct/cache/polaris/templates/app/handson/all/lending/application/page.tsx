@@ -224,11 +224,6 @@ export default function ApplicationList() {
                                   : "contract waiting"}
                             </span>
                           )}
-                          {app.payout_requested_on && (
-                            <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded border text-indigo-700 bg-indigo-50 border-indigo-100">
-                              payout requested
-                            </span>
-                          )}
                         </div>
 
                         <div className="flex items-center gap-2">
