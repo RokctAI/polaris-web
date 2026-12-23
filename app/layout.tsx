@@ -8,6 +8,7 @@ import "./styles/rokct-scroll.css";
 import type { Viewport } from "next";
 import { buildSiteMetadata } from "@/app/lib/site-metadata";
 import { SessionProvider } from "@/components/custom/session-provider";
+import { SiteToaster } from "@/components/custom/site-toaster";
 import { ThemeProvider } from "@/components/custom/theme-provider";
 import { getRequestLocale } from "@/app/lib/i18n/server";
 
@@ -56,6 +57,7 @@ export default async function RootLayout({
             "system" would override the platform rule. */}
         <ThemeProvider disableTransitionOnChange>
           <SessionProvider>{children}</SessionProvider>
+          <SiteToaster />
         </ThemeProvider>
       </body>
     </html>
