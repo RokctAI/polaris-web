@@ -14,21 +14,13 @@ const nextConfig = {
   // composer.json is re-materialised from the registry template. next.config.mjs
   // is host-owned and installed by nobody, so it survives.
   env: {
-    // Seam for auth_sdk >= 1.6.0, left unset until auth_sdk is composed.
-    //
-    // ROKCT_TENANT_LINK picks which tenant link auth_sdk's credentials flow
-    // uses. Unset (the default) means "database": login looks the user's
-    // tenant site up in the local Postgres store auth_sdk installs, and
-    // register writes a row there - a MULTI-TENANCY feature for a deployment
-    // that serves many tenant backends (RokctAI/rokctai_frontend is one).
-    // A shell that serves exactly ONE backend, known from ROKCT_BASE_URL /
-    // NEXT_PUBLIC_ROKCT_BASE_URL, has nothing for a database to tell it:
-    // "single-tenant" selects app/(auth)/tenant-link-single.ts, which imports
-    // neither @/db nor drizzle nor postgres, so login and register open no
-    // database connection and POSTGRES_URL is not a variable the project
-    // needs. Uncomment when auth_sdk joins this shell's composition:
-    //
-    // ROKCT_TENANT_LINK: "single-tenant",
+    // This website serves one business, known from ROKCT_BASE_URL /
+    // NEXT_PUBLIC_ROKCT_BASE_URL. "single-tenant" selects auth_sdk's
+    // app/(auth)/tenant-link-single.ts, so logging in and signing up need no
+    // local database. Unset would mean "database": every log-in then looks
+    // the person up in Postgres first, and without POSTGRES_URL each right
+    // password ends as if nothing happened.
+    ROKCT_TENANT_LINK: "single-tenant",
   },
 };
 
