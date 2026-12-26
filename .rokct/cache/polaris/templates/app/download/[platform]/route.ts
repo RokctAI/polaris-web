@@ -32,6 +32,8 @@
 
 import { NextResponse } from "next/server";
 
+import { POLARIS_OPEN } from "@/components/custom/landing/polaris-lender";
+
 import { fetchLatestPolarisRelease } from "../release";
 import { isDownloadPlatform, resolveDownload } from "./resolve";
 
@@ -49,6 +51,10 @@ export async function GET(
   request: Request,
   context: { params: Promise<{ platform: string }> },
 ) {
+  // Not open (polaris-lender.ts): the app's first page takes applications, so it isn't handed out.
+  if (!POLARIS_OPEN) {
+    return NextResponse.json({ error: "Not available" }, { status: 404 });
+  }
   const { platform } = await context.params;
   if (!isDownloadPlatform(platform)) {
     return NextResponse.json({ error: "Unknown platform" }, { status: 404 });
