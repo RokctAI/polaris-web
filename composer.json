@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "Active Next.js SDK list for the polaris-web shell (composed by The-Rokct-Protocol core/utils/nextjs/sdk_composer.py)",
   "_comment": "Mirrors the registry template core/utils/nextjs/composer/polaris.json in RokctAI/The-Rokct-Protocol (@ dc1dd84bd3c29be998ae4a0e79ba22acda79ff7d), named by .rokct/config/app_type. The template is canonical: every compose re-materializes this file from it, and `scripts/compose.sh refresh` re-pins every entry from the SDK repos. This committed copy is the offline record of the shell's composition (SDK_ECOSYSTEM.md hard invariant 9) and tells the installers which SDK is home. Change the template first, then mirror it here.",
+  "data": "hybrid",
+  "_data_comment": "Shell-owned key, kept by every compose. The site shows the pages that stand in data/ (data/legal/<name>.md on /legal/<name>, with a link at the foot of every page) and asks the server for the rest. With no data/ folder it changes nothing.",
   "sdks": [
     {
       "name": "telemetry_sdk",

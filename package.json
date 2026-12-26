@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node lib/site-data/generate.mjs",
     "dev": "next dev --turbo",
-    "prebuild": "node scripts/site-shots-fetch.mjs RokctAI/polaris-web",
+    "prebuild": "node lib/site-data/generate.mjs && node scripts/site-shots-fetch.mjs RokctAI/polaris-web",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit"
