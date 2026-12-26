@@ -29,6 +29,15 @@ const nextConfig = {
     // needs. Uncomment when auth_sdk joins this shell's composition:
     //
     // ROKCT_TENANT_LINK: "single-tenant",
+
+    // Whether this site is open (Ray 2026-12-26: "Yes, put it up"). It says
+    // that it isn't open yet as long as the two lines below are not set. To
+    // open it: the registered company and its number, exactly as on its
+    // certificate. The number then stands at the foot of every page. The home
+    // SDK reads them in components/custom/landing/polaris-lender.ts.
+    NEXT_PUBLIC_LENDER_SITE: "1",
+    // NEXT_PUBLIC_LENDER_COMPANY: "",
+    // NEXT_PUBLIC_LENDER_NCR: "",
   },
 };
 

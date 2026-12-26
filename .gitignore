@@ -163,6 +163,7 @@ next-env.d.ts
 /app/lib/i18n/sdk/base.json
 /app/lib/i18n/sdk/polaris.json
 /app/lib/i18n/sdk/telemetry.json
+/app/lib/lending/may-apply.ts
 /app/lib/lending/ncr_calculator.ts
 /app/lib/lending/reports_config.ts
 /app/lib/session.ts
@@ -275,6 +276,7 @@ next-env.d.ts
 /components/custom/landing/polaris-hero-copy.ts
 /components/custom/landing/polaris-hero-form.tsx
 /components/custom/landing/polaris-landing-config.ts
+/components/custom/landing/polaris-lender.ts
 /components/custom/landing/polaris-loan-calculator.tsx
 /components/custom/landing/polaris-loan-presets.ts
 /components/custom/landing/polaris-plans-query.ts
@@ -312,6 +314,7 @@ next-env.d.ts
 /components/custom/paas-login.tsx
 /components/custom/polaris-auth/polaris-auth-copy.ts
 /components/custom/polaris-auth/polaris-auth.css
+/components/custom/polaris-auth/polaris-register-config.ts
 /components/custom/polaris-costs-section.tsx
 /components/custom/polaris-cta-section.tsx
 /components/custom/polaris-faq-section.client.tsx

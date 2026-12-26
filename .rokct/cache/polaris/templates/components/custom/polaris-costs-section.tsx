@@ -26,6 +26,7 @@ import React from "react";
 import { POLARIS_LANDING_CONFIG } from "@/components/custom/landing/polaris-landing-config";
 import { PolarisLoanCalculator } from "@/components/custom/landing/polaris-loan-calculator";
 import { PolarisSectionHead } from "@/components/custom/landing/polaris-section-head";
+import { POLARIS_OPEN } from "@/components/custom/landing/polaris-lender";
 import type {
   PageSectionMeta,
   PageSectionProps,
@@ -89,9 +90,9 @@ export function PolarisCostsSection({ id, signupUrl }: { id?: string; signupUrl:
 
 export const meta: PageSectionMeta = {
   order: 20,
-  nav: [{ id: "costs", label: "What it costs" }],
+  nav: POLARIS_OPEN ? [{ id: "costs", label: "What it costs" }] : [],
 };
 
 export default function PolarisCostsPageSection({ id, signupUrl }: PageSectionProps) {
-  return <PolarisCostsSection id={id} signupUrl={signupUrl} />;
+  return POLARIS_OPEN ? <PolarisCostsSection id={id} signupUrl={signupUrl} /> : null;
 }

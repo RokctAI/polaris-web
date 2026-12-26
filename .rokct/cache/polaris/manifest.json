@@ -98,6 +98,10 @@
           "to": "components/custom/landing/polaris-brand.ts"
         },
         {
+          "from": "templates/components/custom/landing/polaris-lender.ts",
+          "to": "components/custom/landing/polaris-lender.ts"
+        },
+        {
           "from": "templates/components/custom/landing/polaris-fonts.ts",
           "to": "components/custom/landing/polaris-fonts.ts"
         },
@@ -230,6 +234,11 @@
       "devDependencies": {},
       "integrations": [
         {
+          "target": "components/custom/auth/register-registry.ts",
+          "placeholder": "// @rokct-sdk-register-start",
+          "replacement": "  { id: \"polaris-register\", load: () => import(\"@/components/custom/polaris-auth/polaris-register-config\") },"
+        },
+        {
           "target": "components/custom/landing/hero-copy.ts",
           "placeholder": "// @rokct-sdk-hero-copy-start",
           "replacement": "  { id: \"polaris-hero-copy\", load: () => import(\"@/components/custom/landing/polaris-hero-copy\") },"
@@ -298,6 +307,7 @@
       "requires": [
         "app/actions/base/legal.ts",
         "app/landing/page.tsx",
+        "components/custom/auth/register-registry.ts",
         "components/custom/footer-chrome.tsx",
         "components/custom/header.tsx",
         "components/custom/landing/back-to-top-style.ts",

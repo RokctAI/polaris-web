@@ -46,7 +46,7 @@
       "commit": "45b91d0a0a3ad5c7a1b5b1cffc17c332c6199527",
       "version": "1.19.0",
       "install_py_sha256": "b9b0d4156a68d46f528be2b885eed17cc7dba21f6b4b48b2991ba2c3274ae21b",
-      "content_sha256": "7b8240c37f07685c65eea2a637528ef20a55e49cd73394af31c220e1bf24517b"
+      "content_sha256": "20a5cd994866b0852f4792127aff3f45fe1d9e61748740759905dbbb10ced61d"
     },
     {
       "name": "corporate_sdk",
@@ -70,7 +70,7 @@
       "commit": "da623c3e763bb3ec5623d2c52fa3ad707a543f9d",
       "version": "1.15.0",
       "install_py_sha256": "90c6e577255101f2804dd74bf2b311cd45bbf1d84adbd52759f9728bec30b60a",
-      "content_sha256": "a1de7f9d5b6e5d0833324ad41532345336f8a49d105e2f2a687b6beafcc41466"
+      "content_sha256": "f1ec7396e89c0d40e52c19120ab845c8b189691b9ac0dc3e8910a3bc79771674"
     }
   ]
 }

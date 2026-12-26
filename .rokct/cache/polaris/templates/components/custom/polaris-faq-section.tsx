@@ -23,6 +23,7 @@
 import React from "react";
 
 import { PolarisFaqSection } from "@/components/custom/polaris-faq-section.client";
+import { POLARIS_OPEN } from "@/components/custom/landing/polaris-lender";
 import type {
   PageSectionMeta,
   PageSectionProps,
@@ -30,9 +31,9 @@ import type {
 
 export const meta: PageSectionMeta = {
   order: 80,
-  nav: [{ id: "faq", label: "Questions" }],
+  nav: POLARIS_OPEN ? [{ id: "faq", label: "Questions" }] : [],
 };
 
 export default function PolarisFaqPageSection({ id }: PageSectionProps) {
-  return <PolarisFaqSection id={id} />;
+  return POLARIS_OPEN ? <PolarisFaqSection id={id} /> : null;
 }

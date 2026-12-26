@@ -24,10 +24,14 @@
 
 import { NextResponse } from "next/server";
 
+import { POLARIS_OPEN } from "@/components/custom/landing/polaris-lender";
+
 import { fetchPolarisDownloadAvailability } from "./release";
 
 export async function GET() {
-  const available = await fetchPolarisDownloadAvailability();
+  const available = POLARIS_OPEN
+    ? await fetchPolarisDownloadAvailability()
+    : { android: false, huawei: false };
   return NextResponse.json(available, {
     headers: { "cache-control": "public, max-age=60" },
   });

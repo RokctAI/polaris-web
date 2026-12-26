@@ -25,6 +25,7 @@
 import { redirect } from "next/navigation";
 
 import { getPlatformSession } from "@/app/services/base/session";
+import { mayApply } from "@/app/lib/lending/may-apply";
 import { AccessService } from "@/app/services/all/lending/access";
 import { LoansFrame } from "@/components/custom/lending/loans-frame";
 
@@ -34,5 +35,5 @@ export default async function LoansLayout({ children }: { children: React.ReactN
   const session = await getPlatformSession();
   if (!session?.user) redirect("/login?next=/loans");
   const access = await AccessService.get();
-  return <LoansFrame isStaff={!!access?.is_staff}>{children}</LoansFrame>;
+  return <LoansFrame isStaff={!!access?.is_staff} canApply={mayApply(access?.licence)}>{children}</LoansFrame>;
 }

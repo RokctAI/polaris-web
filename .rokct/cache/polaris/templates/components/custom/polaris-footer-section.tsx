@@ -40,6 +40,7 @@ import { legalFooterLinks } from "@/components/custom/landing/legal-links";
 import { POLARIS_MOTTO, polarisBrandName } from "@/components/custom/landing/polaris-brand";
 import { POLARIS_FOOTER_CHROME } from "@/components/custom/landing/polaris-footer-chrome";
 import { POLARIS_LANDING_CONFIG } from "@/components/custom/landing/polaris-landing-config";
+import { POLARIS_LENDER, POLARIS_OPEN } from "@/components/custom/landing/polaris-lender";
 import { PolarisStoreBadges } from "@/components/custom/landing/polaris-store-badges";
 import type {
   PageSectionMeta,
@@ -57,7 +58,10 @@ export async function PolarisFooterSection({
   loginUrl: string;
   signupUrl: string;
 }) {
-  const [terms, available] = await Promise.all([listPublicTerms(), fetchPolarisDownloadAvailability()]);
+  const [terms, available] = await Promise.all([
+    listPublicTerms(),
+    POLARIS_OPEN ? fetchPolarisDownloadAvailability() : { android: false, huawei: false },
+  ]);
   const links = POLARIS_LANDING_CONFIG.footer.links;
 
   return (
@@ -65,22 +69,26 @@ export async function PolarisFooterSection({
       <div className="px-wrap">
         <div className="px-footer-top">
           <div className="px-footer-lead">
-            <p className="px-display px-footer-motto">
-              <em>{tx(POLARIS_MOTTO)}</em>
-            </p>
+            {POLARIS_OPEN && (
+              <p className="px-display px-footer-motto">
+                <em>{tx(POLARIS_MOTTO)}</em>
+              </p>
+            )}
             <PolarisStoreBadges available={available} />
           </div>
           <nav aria-label={t("polaris.footer")} className="px-footer-nav">
-            <div>
-              <p className="px-head-index">{t("polaris.on_this_page")}</p>
-              {links
-                .filter((link) => link.href.startsWith("#"))
-                .map((link) => (
-                  <Link key={link.href} href={link.href}>
-                    {tx(link.label)}
-                  </Link>
-                ))}
-            </div>
+            {POLARIS_OPEN && (
+              <div>
+                <p className="px-head-index">{t("polaris.on_this_page")}</p>
+                {links
+                  .filter((link) => link.href.startsWith("#"))
+                  .map((link) => (
+                    <Link key={link.href} href={link.href}>
+                      {tx(link.label)}
+                    </Link>
+                  ))}
+              </div>
+            )}
             <div>
               <p className="px-head-index">{polarisBrandName()}</p>
               {links
@@ -91,10 +99,15 @@ export async function PolarisFooterSection({
                   </Link>
                 ))}
               <Link href={loginUrl}>{t("polaris.sign_in")}</Link>
-              <Link href={signupUrl}>{t("polaris.create_an_account")}</Link>
+              {POLARIS_OPEN && <Link href={signupUrl}>{t("polaris.create_an_account")}</Link>}
             </div>
           </nav>
         </div>
+        {POLARIS_LENDER && (
+          <p className="px-footer-lender">
+            {POLARIS_LENDER.company}, {tx("registered credit provider")} {POLARIS_LENDER.ncr}
+          </p>
+        )}
         <FooterChromeRow
           config={{ ...POLARIS_FOOTER_CHROME, links: legalFooterLinks(terms) }}
           className="px-footer-chrome"

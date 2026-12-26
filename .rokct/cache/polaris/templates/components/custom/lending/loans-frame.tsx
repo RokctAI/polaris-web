@@ -27,9 +27,12 @@ import { Branding } from "@/components/custom/branding";
 import t from "@/app/lib/i18n";
 export function LoansFrame({
   isStaff,
+  canApply,
   children,
 }: {
   isStaff: boolean;
+  /** False while the lender has no NCR number: it takes no applications. */
+  canApply: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -48,9 +51,11 @@ export function LoansFrame({
             <Link href="/loans" className="text-muted-foreground hover:text-foreground">
               {t("polaris.my_loans")}
             </Link>
-            <Link href="/loans/apply" className="text-muted-foreground hover:text-foreground">
-              {t("polaris.apply")}
-            </Link>
+            {canApply && (
+              <Link href="/loans/apply" className="text-muted-foreground hover:text-foreground">
+                {t("polaris.apply")}
+              </Link>
+            )}
             <a href="/api/auth/signout" className="text-muted-foreground hover:text-foreground">
               {t("polaris.sign_out")}
             </a>

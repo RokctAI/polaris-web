@@ -22,6 +22,7 @@
 import React from "react";
 
 import { POLARIS_LANDING_CONFIG } from "@/components/custom/landing/polaris-landing-config";
+import { POLARIS_OPEN } from "@/components/custom/landing/polaris-lender";
 import type {
   PageSectionMeta,
   PageSectionProps,
@@ -60,9 +61,9 @@ export function PolarisWhySection({ id }: { id?: string }) {
 
 export const meta: PageSectionMeta = {
   order: 60,
-  nav: [{ id: "why", label: "Why Polaris" }],
+  nav: POLARIS_OPEN ? [{ id: "why", label: "Why Polaris" }] : [],
 };
 
 export default function PolarisWhyPageSection({ id }: PageSectionProps) {
-  return <PolarisWhySection id={id} />;
+  return POLARIS_OPEN ? <PolarisWhySection id={id} /> : null;
 }
