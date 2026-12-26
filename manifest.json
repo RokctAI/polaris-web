@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "repo": "RokctAI/polaris-web",
-  "commit": "6480e20bfe1619e7403de5850fb9d57fde707dab",
-  "taken_at": "2026-12-26T12:00:59Z",
-  "dir": "shots/6480e20bfe1619e7403de5850fb9d57fde707dab",
+  "commit": "6c65f35d6bc47210b95b1d4b371fe0c9f26e6ae0",
+  "taken_at": "2026-12-26T13:47:57Z",
+  "dir": "shots/6c65f35d6bc47210b95b1d4b371fe0c9f26e6ae0",
   "files": {
     "desktop-light.webp": {
       "width": 1200,
