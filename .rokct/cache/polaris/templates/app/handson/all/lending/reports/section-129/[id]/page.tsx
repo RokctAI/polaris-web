@@ -20,9 +20,10 @@ import React, { use, useEffect, useState } from "react";
 import { getLoanApplication } from "@/app/actions/handson/all/lending/application";
 import { getLendingLicenseDetails } from "@/app/actions/handson/all/lending/access";
 import { Section129Template } from "@/app/templates/lending/Section129Template";
-import { RiLoader4Line, RiMailLine, RiPrinterLine } from "@remixicon/react";
+import { RiMailLine, RiPrinterLine } from "@remixicon/react";
 import { toast } from "sonner";
 import t from "@/app/lib/i18n";
+import { DocumentPageLoading } from "@/components/ui/loading-shapes";
 
 export default function Section129Page({
   params: routeParams,
@@ -51,11 +52,7 @@ export default function Section129Page({
   }, [params.id]);
 
   if (loading)
-    return (
-      <div className="flex justify-center p-12">
-        <RiLoader4Line className="animate-spin w-8 h-8 text-blue-600" />
-      </div>
-    );
+    return <DocumentPageLoading className="max-w-4xl mx-auto my-8" />;
   if (!data)
     return (
       <div className="p-12 text-center text-red-500">{t('common.not_found')}</div>

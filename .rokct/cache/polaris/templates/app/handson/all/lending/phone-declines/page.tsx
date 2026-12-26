@@ -23,6 +23,7 @@ import { getPhoneDeclines } from "@/app/actions/handson/all/lending/phone_declin
 import { getSessionCurrency } from "@/app/actions/handson/all/lending/currency";
 
 import t from "@/app/lib/i18n";
+import { storedMoment } from "@/app/lib/stored-time";
 // Applicants turned away on the phone before an application existed.
 // "Not eligible" = the app's check said no; "Declined offer" = the borrower
 // turned down the amount offered. Figures are as typed, never verified.
@@ -91,7 +92,7 @@ export default function PhoneDeclinesPage() {
                 {rows.map((r) => (
                   <tr key={r.name}>
                     <td className="p-4 whitespace-nowrap">
-                      {r.creation ? format(new Date(r.creation), "MMM dd, yyyy HH:mm") : ""}
+                      {r.creation ? format(storedMoment(r.creation), "MMM dd, yyyy HH:mm") : ""}
                     </td>
                     <td className="p-4">{r.customer || r.user || "Unknown"}</td>
                     <td className="p-4">

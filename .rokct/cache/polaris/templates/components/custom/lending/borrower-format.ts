@@ -17,6 +17,8 @@
 
 // Formatting and wording shared by the borrower pages under /loans.
 
+import { storedMoment } from "@/app/lib/stored-time";
+
 export function money(value: number | null | undefined, currency?: string | null) {
   const amount = Number(value ?? 0);
   try {
@@ -31,7 +33,7 @@ export function money(value: number | null | undefined, currency?: string | null
 
 export function day(value: string | null | undefined) {
   if (!value) return "—";
-  const date = new Date(value.replace(" ", "T"));
+  const date = storedMoment(value);
   if (Number.isNaN(date.getTime())) return value.slice(0, 10);
   return new Intl.DateTimeFormat("en-ZA", { dateStyle: "medium" }).format(date);
 }

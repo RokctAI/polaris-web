@@ -34,6 +34,7 @@ tests/test_manifest.py takes.
 import json
 import os
 import re
+import subprocess
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -262,6 +263,65 @@ class ManifestContract(unittest.TestCase):
         self.assertIn('heading: "Lending, with the lights on."', copy)
         self.assertIn('kicker: "Polaris lends for', copy)
         self.assertIn('POLARIS_MOTTO = "Your north star for credit."', brand)
+
+
+class NotOpenWithoutALicence(unittest.TestCase):
+    """1.17.0: the site offers credit only with the registered company and its
+    NCR number (National Credit Act, sections 40, 52(5) and 76(3))."""
+
+    LENDER = os.path.join(LANDING, "polaris-lender.ts")
+    CUSTOM = os.path.join(TEMPLATES, "components", "custom")
+
+    def answers(self, cases):
+        script = "import { polarisLender } from %s;\nconsole.log(JSON.stringify(%s.map((c) => polarisLender(...c))));" % (
+            json.dumps("file://" + self.LENDER), json.dumps(cases))
+        done = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", script],
+                              capture_output=True, text=True, timeout=60)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return json.loads(done.stdout)
+
+    def test_open_only_with_a_company_and_a_real_number(self):
+        shut = [["", ""], ["Made Up (Pty) Ltd", ""], ["", "NCRCP12345"], ["Made Up (Pty) Ltd", "pending"],
+                ["Made Up (Pty) Ltd", "NCRCP"], ["  ", "NCRCP12345"], ["Made Up (Pty) Ltd", "NCRDC12"]]
+        self.assertEqual(self.answers(shut), [None] * len(shut))
+        self.assertEqual(self.answers([[" Made Up (Pty) Ltd ", "ncrcp 12345"]]),
+                         [{"company": "Made Up (Pty) Ltd", "ncr": "NCRCP12345"}])
+
+    def test_no_number_is_written_down_in_the_sdk(self):
+        for folder, _, names in os.walk(TEMPLATES):
+            for name in names:
+                if name.endswith((".ts", ".tsx", ".json")):
+                    self.assertNotRegex(read(os.path.join(folder, name)), r"NCRCP ?\d", name)
+
+    def test_what_offers_credit_is_shut(self):
+        for name in ("why", "how-it-works", "costs", "faq", "cta"):
+            code = read(os.path.join(self.CUSTOM, "polaris-%s-section.tsx" % name))
+            self.assertRegex(code, r"return POLARIS_OPEN \? <.+ : null;", name)
+            if "nav: []" not in code:
+                self.assertRegex(code, r"nav: POLARIS_OPEN \? \[.+\] : \[\]", name)
+        self.assertIn("auth: POLARIS_OPEN,", read(os.path.join(LANDING, "polaris-header-menu.ts")))
+        self.assertIn("enabled: POLARIS_OPEN", read(os.path.join(self.CUSTOM, "polaris-auth", "polaris-register-config.ts")))
+        self.assertIn("if (!POLARIS_OPEN) {", read(os.path.join(TEMPLATES, "app", "download", "[platform]", "route.ts")))
+        self.assertIn('if (!mayApply(access?.licence)) redirect("/loans");', read(os.path.join(TEMPLATES, "app", "loans", "apply", "page.tsx")))
+        for page in ("page.tsx", "layout.tsx"):
+            self.assertIn("mayApply(access?.licence)", read(os.path.join(TEMPLATES, "app", "loans", page)))
+
+    def test_nobody_applies_without_a_licence_or_an_answer(self):
+        script = "import { mayApply } from %s;\nconsole.log(JSON.stringify([null, {}, { licensed: false }, { licensed: true }].map(mayApply)));" % (
+            json.dumps("file://" + os.path.join(TEMPLATES, "app", "lib", "lending", "may-apply.ts")))
+        for env, last in (({}, True), ({"NEXT_PUBLIC_LENDER_SITE": "1"}, False),
+                          ({"NEXT_PUBLIC_LENDER_SITE": "1", "NEXT_PUBLIC_LENDER_COMPANY": "Made Up", "NEXT_PUBLIC_LENDER_NCR": "NCRCP1"}, True)):
+            done = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", script],
+                                  capture_output=True, text=True, timeout=60, env=dict(os.environ, **env))
+            self.assertEqual(json.loads(done.stdout), [False, False, False, last], done.stderr)
+
+    def test_the_closed_words_offer_nothing(self):
+        closed = read(self.LENDER).split("export const POLARIS_CLOSED", 1)[1]
+        self.assertNotRegex(closed.lower(), r"loan|credit|lend|borrow|interest|%| r\d|soon")
+
+    def test_the_number_stands_at_the_foot(self):
+        for name in ("polaris-footer-section.tsx", "site-shell.tsx"):
+            self.assertIn('{tx("registered credit provider")} {POLARIS_LENDER.ncr}', read(os.path.join(self.CUSTOM, name)))
 
 
 class SiteCredit(unittest.TestCase):
