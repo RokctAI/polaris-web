@@ -25,11 +25,11 @@ import { getLoanProducts } from "@/app/actions/handson/all/lending/product";
 import { getCompanies, getCustomers } from "@/app/actions/handson/all/lending/lookups";
 import {
   RiArrowLeftSLine,
-  RiLoader4Line,
   RiBox3Line,
   RiCheckboxCircleLine,
 } from "@remixicon/react";
 import t from "@/app/lib/i18n";
+import { ShimmerMark } from "@/components/ui/loading-shapes";
 
 export default function NewApplication() {
   const router = useRouter();
@@ -291,7 +291,7 @@ export default function NewApplication() {
             disabled={isSubmitting}
             className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-medium transition-colors shadow-sm shadow-blue-200 flex items-center"
           >
-             {isSubmitting && <RiLoader4Line className="w-4 h-4 mr-2 animate-spin" />}
+             {isSubmitting && <ShimmerMark className="mr-2" />}
              {t('app.lending.submit_application')}
            </button>
         </div>

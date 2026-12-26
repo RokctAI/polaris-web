@@ -23,12 +23,12 @@ import { getSessionCurrency } from "@/app/actions/handson/all/lending/currency";
 import { LENDING_REPORTS, ReportConfig } from "@/app/lib/lending/reports_config";
 import {
   RiFileTextLine,
-  RiLoader4Line,
   RiDownloadLine,
   RiTableLine as TableIcon,
 } from "@remixicon/react";
 import { toast } from "sonner";
 import t from "@/app/lib/i18n";
+import { TableLoading } from "@/components/ui/loading-shapes";
 
 export default function ReportsDashboard() {
   const [selectedReport, setSelectedReport] = useState<ReportConfig | null>(
@@ -121,8 +121,8 @@ export default function ReportsDashboard() {
 
               <div className="flex-1 overflow-auto p-0 relative">
                 {isLoading ? (
-                  <div className="absolute inset-0 flex items-center justify-center bg-white/50 z-10">
-                    <RiLoader4Line className="w-8 h-8 text-blue-600 animate-spin" />
+                  <div className="p-4">
+                    <TableLoading columns={5} />
                   </div>
                  ) : reportData?.data?.length === 0 ? (
                    <div className="p-12 text-center text-gray-500">

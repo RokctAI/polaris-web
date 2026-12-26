@@ -40,6 +40,7 @@ import {
   RiTimeLine,
 } from "@remixicon/react";
 import t from "@/app/lib/i18n";
+import { storedMoment } from "@/app/lib/stored-time";
 
 export default function OperationsDashboard() {
   const router = useRouter();
@@ -296,7 +297,7 @@ export default function OperationsDashboard() {
                       </span>
                     </p>
                     <p className="text-xs text-gray-500">
-                      {new Date(log.creation).toLocaleString()}
+                      {storedMoment(log.creation).toLocaleString()}
                     </p>
                   </div>
                 </div>

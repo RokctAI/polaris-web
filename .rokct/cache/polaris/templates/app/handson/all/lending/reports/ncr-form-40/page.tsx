@@ -21,7 +21,6 @@ import { getNCRForm40Data } from "@/app/actions/handson/all/lending/ncr_reports"
 import type { NCRForm40Data } from "@/app/services/all/lending/ncr";
 import { getSessionCurrency } from "@/app/actions/handson/all/lending/currency";
 import {
-  RiLoader4Line,
   RiErrorWarningLine,
   RiPrinterLine,
   RiDownloadLine,
@@ -30,6 +29,7 @@ import {
 import Link from "next/link";
 import { toast } from "sonner";
 import t from "@/app/lib/i18n";
+import { DocumentPageLoading } from "@/components/ui/loading-shapes";
 
 export default function NCRForm40Page() {
   const [data, setData] = useState<NCRForm40Data | null>(null);
@@ -59,11 +59,7 @@ export default function NCRForm40Page() {
   };
 
   if (loading) {
-    return (
-      <div className="flex h-96 items-center justify-center">
-        <RiLoader4Line className="w-8 h-8 animate-spin text-blue-600" />
-      </div>
-    );
+    return <DocumentPageLoading title={t('app.lending.ncr_form_40_title')} className="space-y-8 max-w-5xl mx-auto pb-12" />;
   }
 
   if (error) {

@@ -15,6 +15,7 @@
  */
 
 import { BaseService, ServiceOptions } from "@/app/services/all/lending/base";
+import { storedMoment } from "@/app/lib/stored-time";
 
 export class OperationsService {
   static async runInterestAccrual(options?: any) {
@@ -100,7 +101,7 @@ export class OperationsService {
     ]
       .sort(
         (a: any, b: any) =>
-          new Date(b.creation).getTime() - new Date(a.creation).getTime(),
+          storedMoment(b.creation).getTime() - storedMoment(a.creation).getTime(),
       )
       .slice(0, limit);
 
