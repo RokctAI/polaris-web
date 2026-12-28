@@ -17,14 +17,11 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  RiLoader4Line,
-  RiPrinterLine,
-  RiErrorWarningLine,
-} from "@remixicon/react";
+import { RiPrinterLine, RiErrorWarningLine } from "@remixicon/react";
 import { getLendingLicenseDetails } from "@/app/actions/handson/all/lending/access";
 import { AssuranceReportTemplate } from "@/app/templates/lending/AssuranceReportTemplate";
 import t from "@/app/lib/i18n";
+import { DocumentPageLoading } from "@/components/ui/loading-shapes";
 
 export default function AssuranceReportPage() {
   const [loading, setLoading] = useState(true);
@@ -48,9 +45,7 @@ export default function AssuranceReportPage() {
 
   if (loading)
     return (
-      <div className="flex justify-center p-12">
-        <RiLoader4Line className="animate-spin w-8 h-8 text-blue-600" />
-      </div>
+      <DocumentPageLoading className="max-w-4xl mx-auto my-8" />
     );
 
   return (

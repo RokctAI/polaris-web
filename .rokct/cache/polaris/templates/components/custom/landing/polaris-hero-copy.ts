@@ -36,15 +36,16 @@
 import type { HeroCopy } from "@/components/custom/landing/hero-copy";
 
 import { POLARIS_LANDING_CONFIG } from "./polaris-landing-config";
+import { POLARIS_OPEN } from "./polaris-lender";
 
 const POLARIS_HERO_COPY: HeroCopy = {
   headlineWords: [],
-  headlineSuffix: POLARIS_LANDING_CONFIG.hero.suffix,
+  headlineSuffix: POLARIS_OPEN ? POLARIS_LANDING_CONFIG.hero.suffix : "",
   wordIntervalMs: 3200,
   placeholders: [],
   backgroundImage: "",
   logo: "none",
-  trustLine: [...POLARIS_LANDING_CONFIG.hero.trust],
+  trustLine: POLARIS_OPEN ? [...POLARIS_LANDING_CONFIG.hero.trust] : [],
   badges: [],
 };
 

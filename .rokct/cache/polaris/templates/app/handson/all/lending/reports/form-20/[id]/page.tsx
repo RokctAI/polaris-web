@@ -24,14 +24,11 @@ import {
   calculateNCRQuote,
   NCR_MAX_SERVICE_FEE_PM,
 } from "@/app/lib/lending/ncr_calculator";
-import {
-  RiLoader4Line,
-  RiPrinterLine,
-  RiErrorWarningLine,
-} from "@remixicon/react";
+import { RiPrinterLine, RiErrorWarningLine } from "@remixicon/react";
 import Link from "next/link";
 import { Form20Template } from "@/app/templates/lending/Form20Template";
 import t from "@/app/lib/i18n";
+import { DocumentPageLoading } from "@/components/ui/loading-shapes";
 
 export default function Form20Page({
   params: routeParams,
@@ -73,11 +70,7 @@ export default function Form20Page({
   }, [params.id]);
 
   if (loading)
-    return (
-      <div className="flex justify-center p-12">
-        <RiLoader4Line className="animate-spin w-8 h-8 text-blue-600" />
-      </div>
-    );
+    return <DocumentPageLoading className="max-w-4xl mx-auto my-8 space-y-8" />;
   if (!data)
     return (
       <div className="text-center p-12 text-red-600">{t('app.lending.form_20_load_error')}</div>

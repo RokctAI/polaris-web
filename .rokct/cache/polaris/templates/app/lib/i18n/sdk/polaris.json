@@ -373,6 +373,11 @@
       "your_loan": "Jou lening"
     },
     "__phrases": {
+      "Polaris isn't": "Polaris is nog nie",
+      "open": "oop",
+      "yet.": "nie.",
+      "You can't apply for anything here at the moment. If somebody asks you for money in our name, don't pay: it isn't us.": "Jy kan op die oomblik vir niks hier aansoek doen nie. As iemand in ons naam geld vra, moenie betaal nie: dit is nie ons nie.",
+      "registered credit provider": "geregistreerde kredietverskaffer",
       "(optional)": "(opsioneel)",
       ", a month from the payout": ", 'n maand ná die uitbetaling",
       ", due": ", betaalbaar",

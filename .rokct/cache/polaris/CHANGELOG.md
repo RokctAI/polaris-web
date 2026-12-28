@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.17.0
+
+* The site offers no loans until the lender behind it is registered (National Credit Act, sections 40, 52(5) and 76(3)). The shell names the registered company and its NCR number (`NEXT_PUBLIC_LENDER_COMPANY`, `NEXT_PUBLIC_LENDER_NCR` in `next.config.mjs`). Without both, the landing says "Polaris isn't open yet": no price, no example, no apply, no sign-up, no app download. With both, the approved landing is back as it was and the company and its number stand at the foot of every page. `/loans` shows no "Apply" and `/loans/apply` leads back there while the server knows no licence, or while the site (`NEXT_PUBLIC_LENDER_SITE=1`) names no lender. Needs corporate_sdk 1.8.2 for the legal pages' headings and auth_sdk 1.19.3 for a sign-in page without "Sign up". 1.16.0 is another draft's (the chat). Built by Claude Duet.
+
+## 1.15.3
+
+* When a loan was asked for, approved or paid reads on the reader's own clock, and "x hours ago" is right, not two hours out. Uses base_sdk 1.84.0's `storedMoment`, so base goes first (queue item 550). Built by Claude Duet.
+
+## 1.15.2
+
+* The small spinners (pressed buttons, uploads, refresh and saving lines) shimmer instead, in the colour of the text beside them (Ray 2026-12-22: "no spinners, shimmers only"). Uses `ShimmerMark` from base. Built by Claude Duet.
+
+## 1.15.1
+
+* Page and section loading shows shimmers in the shape of what is coming, never a spinner (queue item 375).
+
 ## 1.15.0
 
 * feat(loans): the borrower asks for nothing (Ray 2026-12-20). The lender pays

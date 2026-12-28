@@ -24,10 +24,14 @@
 
 import type { HeaderMenu } from "@/components/custom/landing/header-menu";
 
+import { POLARIS_OPEN } from "./polaris-lender";
+
 const POLARIS_HEADER_MENU: HeaderMenu = {
   brand: { logo: "none" },
   anchors: ["costs", "how-it-works", "why", "faq"],
   links: [{ id: "about", label: "About", href: "/about" }],
+  // Not open (polaris-lender.ts): no "Sign up" in the bar. Sign in stands on the page and in the footer.
+  auth: POLARIS_OPEN,
 };
 
 export default POLARIS_HEADER_MENU;

@@ -327,7 +327,7 @@ class TestRouteHandler(unittest.TestCase):
 
     def test_handler_redirects_302_refuses_unknown_and_missing_and_ignores_prefetches(self):
         self.assertIn("status: 302", self.route)
-        self.assertEqual(self.route.count("status: 404"), 2, "unknown platform, and no build for Huawei")
+        self.assertEqual(self.route.count("status: 404"), 3, "not open, unknown platform, and no build for Huawei")
         self.assertIn("status: 204", self.route)
         self.assertIn("isDownloadPlatform(platform)", self.route)
         self.assertIn("resolveDownload(release, platform)", self.route)

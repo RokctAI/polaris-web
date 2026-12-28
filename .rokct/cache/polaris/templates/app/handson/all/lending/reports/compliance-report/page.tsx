@@ -18,7 +18,6 @@
 
 import React, { useState, useEffect } from "react";
 import {
-  RiLoader4Line,
   RiPrinterLine,
   RiArrowLeftLine,
   RiErrorWarningLine,
@@ -32,6 +31,7 @@ import {
   NCR_MAX_INTEREST_RATE_SHORT_TERM,
 } from "@/app/lib/lending/ncr_calculator";
 import t from "@/app/lib/i18n";
+import { DocumentPageLoading } from "@/components/ui/loading-shapes";
 
 // --- DATA STRUCTURES ---
 
@@ -756,11 +756,7 @@ export default function ComplianceReportPage() {
   };
 
   if (loading) {
-    return (
-      <div className="flex h-96 items-center justify-center">
-        <RiLoader4Line className="w-8 h-8 animate-spin text-blue-600" />
-      </div>
-    );
+    return <DocumentPageLoading title={t('app.lending.compliance_report_title')} className="space-y-8 max-w-[1200px] mx-auto pb-12" />;
   }
 
   const companyName = companyInfo?.companyName || "Your Company Name";

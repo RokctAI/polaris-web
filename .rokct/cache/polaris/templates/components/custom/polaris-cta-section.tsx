@@ -26,6 +26,7 @@ import Link from "next/link";
 import { fetchPolarisDownloadAvailability } from "@/app/download/release";
 import { POLARIS_LANDING_CONFIG } from "@/components/custom/landing/polaris-landing-config";
 import { PolarisStoreBadges } from "@/components/custom/landing/polaris-store-badges";
+import { POLARIS_OPEN } from "@/components/custom/landing/polaris-lender";
 import type {
   PageSectionMeta,
   PageSectionProps,
@@ -91,5 +92,5 @@ export const meta: PageSectionMeta = {
 };
 
 export default function PolarisCtaPageSection({ id, signupUrl, loginUrl }: PageSectionProps) {
-  return <PolarisCtaSection id={id} signupUrl={signupUrl} loginUrl={loginUrl} />;
+  return POLARIS_OPEN ? <PolarisCtaSection id={id} signupUrl={signupUrl} loginUrl={loginUrl} /> : null;
 }

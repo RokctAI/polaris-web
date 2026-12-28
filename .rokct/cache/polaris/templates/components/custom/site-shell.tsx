@@ -43,6 +43,7 @@ import { Header } from "@/components/custom/header";
 import { SiteCredit } from "@/components/custom/site-credit";
 import { LANDING_CONFIG } from "@/components/custom/landing/landing-config";
 import { POLARIS_MOTTO, polarisBrandName } from "@/components/custom/landing/polaris-brand";
+import { POLARIS_LENDER, POLARIS_OPEN } from "@/components/custom/landing/polaris-lender";
 import { PolarisTheme } from "@/components/custom/landing/polaris-theme";
 import { POLARIS_AUTH_COPY, polarisAuthPanel } from "@/components/custom/polaris-auth/polaris-auth-copy";
 
@@ -71,11 +72,13 @@ export function SiteShell({ children, openLoginPopup, openSignupPopup }: SiteShe
               {panel.title.map((line, i) => (i === panel.title.length - 1 ? <em key={line}>{tx(line)}</em> : <span key={line}>{tx(line)}</span>))}
             </p>
             <p className="pa-lede">{tx(panel.lede)}</p>
-            <ul className="pa-pts">
-              {POLARIS_AUTH_COPY.points.map((p) => (
-                <li key={p}>{tx(p)}</li>
-              ))}
-            </ul>
+            {POLARIS_OPEN && (
+              <ul className="pa-pts">
+                {POLARIS_AUTH_COPY.points.map((p) => (
+                  <li key={p}>{tx(p)}</li>
+                ))}
+              </ul>
+            )}
           </aside>
           <div className="pa-card">{children}</div>
         </div>
@@ -83,15 +86,22 @@ export function SiteShell({ children, openLoginPopup, openSignupPopup }: SiteShe
       <footer className="px-footer w-full">
         <div className="px-wrap">
           <div className="px-footer-top">
-            <p className="px-display px-footer-motto">
-              <em>{tx(POLARIS_MOTTO)}</em>
-            </p>
+            {POLARIS_OPEN && (
+              <p className="px-display px-footer-motto">
+                <em>{tx(POLARIS_MOTTO)}</em>
+              </p>
+            )}
             <nav aria-label={t("polaris.footer")} className="pa-foot-nav">
               <a href="/landing">{t("polaris.home")}</a>
               <a href={LANDING_CONFIG.loginUrl}>{t("polaris.sign_in")}</a>
-              <a href={LANDING_CONFIG.signupUrl}>{t("polaris.create_an_account")}</a>
+              {POLARIS_OPEN && <a href={LANDING_CONFIG.signupUrl}>{t("polaris.create_an_account")}</a>}
             </nav>
           </div>
+          {POLARIS_LENDER && (
+            <p className="px-footer-lender">
+              {POLARIS_LENDER.company}, {tx("registered credit provider")} {POLARIS_LENDER.ncr}
+            </p>
+          )}
           <SiteCredit as="p" siteName={name} className="pa-credit" />
         </div>
       </footer>

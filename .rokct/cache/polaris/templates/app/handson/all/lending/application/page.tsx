@@ -29,6 +29,7 @@ import {
 } from "@remixicon/react";
 import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
+import { ListLoading } from "@/components/ui/loading-shapes";
 import t from "@/app/lib/i18n";
 
 export default function ApplicationList() {
@@ -97,12 +98,7 @@ export default function ApplicationList() {
       {/* List */}
       <div className="glass-card shadow-2xl border-none rounded-2xl overflow-hidden">
         {isLoading ? (
-          <div className="p-16 text-center">
-            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-blue-600 border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]" />
-            <p className="mt-4 text-slate-500 font-medium">
-              {t('common.loading_data')}
-            </p>
-          </div>
+          <ListLoading />
         ) : apps.length === 0 ? (
           <div className="p-20 flex flex-col items-center justify-center text-center">
             <div className="w-20 h-20 bg-slate-50 rounded-3xl flex items-center justify-center mb-6 shadow-inner">

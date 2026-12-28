@@ -25,6 +25,7 @@ import React from "react";
 import { POLARIS_LANDING_CONFIG } from "@/components/custom/landing/polaris-landing-config";
 import { UI_STEP_PICTURES } from "@/components/custom/landing/polaris-product-ui";
 import { PolarisSectionHead } from "@/components/custom/landing/polaris-section-head";
+import { POLARIS_OPEN } from "@/components/custom/landing/polaris-lender";
 import type {
   PageSectionMeta,
   PageSectionProps,
@@ -78,9 +79,9 @@ export function PolarisHowItWorksSection({ id }: { id?: string }) {
 
 export const meta: PageSectionMeta = {
   order: 40,
-  nav: [{ id: "how-it-works", label: "How it works" }],
+  nav: POLARIS_OPEN ? [{ id: "how-it-works", label: "How it works" }] : [],
 };
 
 export default function PolarisHowItWorksPageSection({ id }: PageSectionProps) {
-  return <PolarisHowItWorksSection id={id} />;
+  return POLARIS_OPEN ? <PolarisHowItWorksSection id={id} /> : null;
 }

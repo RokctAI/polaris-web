@@ -44,7 +44,6 @@ import {
   RiCheckboxCircleLine,
   RiErrorWarningLine,
   RiCloseLine,
-  RiLoader4Line,
   RiPrinterLine,
   RiSmartphoneLine,
   RiMailLine,
@@ -55,6 +54,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { getSessionCurrency } from "@/app/actions/handson/all/lending/currency";
 import t from "@/app/lib/i18n";
+import { DetailPageLoading, ShimmerMark } from "@/components/ui/loading-shapes";
 
 export default function LoanApplicationDetails({
   params: routeParams,
@@ -189,11 +189,7 @@ export default function LoanApplicationDetails({
   }, [params.id]);
 
   if (loading)
-    return (
-      <div className="flex justify-center p-12">
-        <RiLoader4Line className="animate-spin w-8 h-8 text-blue-600" />
-      </div>
-    );
+    return <DetailPageLoading className="max-w-5xl mx-auto space-y-8" />;
   if (!data)
     return (
       <div className="p-12 text-center text-red-500">{t("polaris.application_not_found")}</div>
@@ -1048,7 +1044,7 @@ function DocumentRow({
           className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors flex items-center"
         >
            {status === "uploading" ? (
-             <RiLoader4Line className="w-4 h-4 mr-2 animate-spin" />
+             <ShimmerMark className="mr-2" />
            ) : (
              <RiFileUploadLine className="w-4 h-4 mr-2" />
            )}

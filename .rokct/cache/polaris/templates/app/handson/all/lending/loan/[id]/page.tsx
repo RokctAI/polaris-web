@@ -46,10 +46,11 @@ import {
   RiMore2Line,
   RiShieldFlashLine,
 } from "@remixicon/react";
+import { storedMoment } from "@/app/lib/stored-time";
 
 // Helper for date formatting
 const formatDate = (dateStr: string) => {
-  return new Date(dateStr).toLocaleDateString("en-ZA", {
+  return storedMoment(dateStr).toLocaleDateString("en-ZA", {
     year: "numeric",
     month: "short",
     day: "numeric",

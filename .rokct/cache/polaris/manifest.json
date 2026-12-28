@@ -1,6 +1,6 @@
 {
   "name": "polaris_sdk",
-  "version": "1.15.0",
+  "version": "1.17.0",
   "_comment_version_1_15_0": "1.15.0: the borrower asks for nothing (Ray 2026-12-20): the Request payout button and the request_payout service call are gone; an accepted loan reads as being paid into the borrower's bank account until the lender marks it paid; staff pages drop the Payout requested badge and fact; the landing copy no longer tells borrowers to ask for their payout. Needs corporate polaris/pulsar without api.lending.request_payout.",
   "_comment_version_1_14_0": "1.14.0: the Polaris landing, apply and loan pages read in Afrikaans when the visitor picks AF (tx() phrase book in polaris.json af.__phrases; needs base_sdk >= 1.66.0 for app/lib/i18n/phrases.ts). Staff pages stay English. Afrikaans is machine-drafted and needs a fluent skim.",
   "_comment_version_1_13_1": "1.13.1: landing sections rise and fade in as they scroll into view (CSS scroll-driven, no JS, off under reduced motion; motion pass). Afrikaans polaris.lending_with_the corrected from Lewenskoste (cost of living) to Lenings, met die. Nothing to install.",
@@ -84,7 +84,9 @@
     "components/ui/button.tsx",
     "components/ui/input.tsx",
     "components/ui/label.tsx",
-    "lib/utils.ts"
+    "components/ui/loading-shapes.tsx",
+    "lib/utils.ts",
+    "app/lib/stored-time.ts"
   ],
   "app_type": {
     "polaris": {
@@ -96,6 +98,10 @@
         {
           "from": "templates/components/custom/landing/polaris-brand.ts",
           "to": "components/custom/landing/polaris-brand.ts"
+        },
+        {
+          "from": "templates/components/custom/landing/polaris-lender.ts",
+          "to": "components/custom/landing/polaris-lender.ts"
         },
         {
           "from": "templates/components/custom/landing/polaris-fonts.ts",
@@ -230,6 +236,11 @@
       "devDependencies": {},
       "integrations": [
         {
+          "target": "components/custom/auth/register-registry.ts",
+          "placeholder": "// @rokct-sdk-register-start",
+          "replacement": "  { id: \"polaris-register\", load: () => import(\"@/components/custom/polaris-auth/polaris-register-config\") },"
+        },
+        {
           "target": "components/custom/landing/hero-copy.ts",
           "placeholder": "// @rokct-sdk-hero-copy-start",
           "replacement": "  { id: \"polaris-hero-copy\", load: () => import(\"@/components/custom/landing/polaris-hero-copy\") },"
@@ -298,6 +309,7 @@
       "requires": [
         "app/actions/base/legal.ts",
         "app/landing/page.tsx",
+        "components/custom/auth/register-registry.ts",
         "components/custom/footer-chrome.tsx",
         "components/custom/header.tsx",
         "components/custom/landing/back-to-top-style.ts",

@@ -22,6 +22,7 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { AccessService } from "@/app/services/all/lending/access";
+import { mayApply } from "@/app/lib/lending/may-apply";
 import { BorrowerService } from "@/app/services/all/lending/borrower";
 import { ApplicationStatus } from "@/components/custom/lending/application-status";
 import { day, money } from "@/components/custom/lending/borrower-format";
@@ -45,6 +46,8 @@ export default async function LoansPage() {
     settle(BorrowerService.applications(), []),
   ]);
   const currency = access?.currency;
+  // A lender without its NCR number takes no applications (National Credit Act, section 40); the server refuses them too.
+  const canApply = mayApply(access?.licence);
   const drafts = applications.filter((a) => a.status === "Draft");
   const others = applications.filter((a) => a.status !== "Draft");
 
@@ -55,9 +58,11 @@ export default async function LoansPage() {
           <h1 className="text-2xl font-semibold">{t("polaris.my_loans")}</h1>
           <p className="text-muted-foreground">{t("polaris.apply_follow_your_application_and_manage_your_lo")}</p>
         </div>
-        <Button asChild>
-          <Link href="/loans/apply">{t("polaris.apply_for_a_loan")}</Link>
-        </Button>
+        {canApply && (
+          <Button asChild>
+            <Link href="/loans/apply">{t("polaris.apply_for_a_loan")}</Link>
+          </Button>
+        )}
       </div>
 
       {active && (
@@ -80,9 +85,11 @@ export default async function LoansPage() {
                   <p className="font-medium">{money(a.loan_amount, currency)}</p>
                   <p className="text-sm text-muted-foreground">{tx("Started")}{" "}{day(a.modified || a.posting_date)}</p>
                 </div>
-                <Button asChild variant="outline" size="sm">
-                  <Link href={`/loans/apply?draft=${encodeURIComponent(a.name)}`}>{t("polaris.continue")}</Link>
-                </Button>
+                {canApply && (
+                  <Button asChild variant="outline" size="sm">
+                    <Link href={`/loans/apply?draft=${encodeURIComponent(a.name)}`}>{t("polaris.continue")}</Link>
+                  </Button>
+                )}
               </li>
             ))}
           </ul>

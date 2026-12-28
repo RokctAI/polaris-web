@@ -1884,6 +1884,11 @@ html.dark .px-landing .px-ceiling-line mark {
 .px-footer-nav a:hover {
   color: var(--px-ink);
 }
+.px-footer-lender {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  color: var(--px-sec);
+}
 .px-footer-chrome {
   border-top: 1px solid var(--px-sub);
   padding-top: 1.5rem;

@@ -46,6 +46,7 @@ import Link from "next/link";
 import type { HeroFormProps } from "@/components/custom/landing/hero-form";
 
 import { POLARIS_LANDING_CONFIG } from "./polaris-landing-config";
+import { POLARIS_CLOSED, POLARIS_OPEN } from "./polaris-lender";
 import { IconCheck, UiApplicationStep, UiLoanStatus, UiWindow } from "./polaris-product-ui";
 import type { PolarisAppAvailability } from "./polaris-landing-config";
 import { PolarisStoreBadges } from "./polaris-store-badges";
@@ -72,7 +73,31 @@ function usePolarisAppAvailability(): PolarisAppAvailability | null {
   return available;
 }
 
-export default function PolarisHeroForm({ hero, signupUrl, nav }: HeroFormProps) {
+/** The whole landing while the site isn't open (polaris-lender.ts): that, and the way in for who has an account. */
+function PolarisClosedHero() {
+  const copy = POLARIS_CLOSED;
+  return (
+    <div className="px-hero">
+      <div className="px-hero-copy">
+        <h1 className="px-h1">
+          {tx(copy.headline.lead)} <em>{tx(copy.headline.accent)}</em> {tx(copy.headline.tail)}
+        </h1>
+        <p className="px-hero-lede">{tx(copy.lede)}</p>
+        <div className="px-hero-ctas">
+          <Link href="/login" className="px-btn px-btn-ghost px-btn-lg">
+            {tx(copy.signIn)}
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function PolarisHeroForm(props: HeroFormProps) {
+  return POLARIS_OPEN ? <PolarisOpenHero {...props} /> : <PolarisClosedHero />;
+}
+
+function PolarisOpenHero({ hero, signupUrl, nav }: HeroFormProps) {
   const copy = POLARIS_LANDING_CONFIG.hero;
   const howOnPage = !nav || nav.some((item) => item.id === "how-it-works");
   const available = usePolarisAppAvailability();

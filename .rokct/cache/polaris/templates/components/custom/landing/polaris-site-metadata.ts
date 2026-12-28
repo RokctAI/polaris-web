@@ -24,6 +24,7 @@
 // image: base generates them.
 
 import { POLARIS_BRAND_NAME } from "./polaris-brand";
+import { POLARIS_CLOSED, POLARIS_OPEN } from "./polaris-lender";
 
 /** The subset of base_sdk's SiteMetadataCopy this module fills. */
 export interface PolarisSiteMetadata {
@@ -35,7 +36,7 @@ export interface PolarisSiteMetadata {
   locale?: string;
 }
 
-const POLARIS_SITE_METADATA: PolarisSiteMetadata = {
+const OPEN_METADATA: PolarisSiteMetadata = {
   siteName: POLARIS_BRAND_NAME,
   title: `${POLARIS_BRAND_NAME} — lending with the full cost shown first`,
   tagline: "Lending with the full cost shown first",
@@ -51,5 +52,9 @@ const POLARIS_SITE_METADATA: PolarisSiteMetadata = {
   ],
   locale: "en_ZA",
 };
+
+const POLARIS_SITE_METADATA: PolarisSiteMetadata = POLARIS_OPEN
+  ? OPEN_METADATA
+  : { siteName: POLARIS_BRAND_NAME, locale: "en_ZA", ...POLARIS_CLOSED.metadata };
 
 export default POLARIS_SITE_METADATA;

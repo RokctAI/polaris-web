@@ -19,6 +19,9 @@
 // web-app.md section 4). `?draft=<name>` continues one of the borrower's
 // own drafts; anything else starts fresh.
 
+import { redirect } from "next/navigation";
+
+import { mayApply } from "@/app/lib/lending/may-apply";
 import { BorrowerService, type ApplicationDetails } from "@/app/services/all/lending/borrower";
 import { AccessService } from "@/app/services/all/lending/access";
 import { ApplyFlow } from "@/components/custom/lending/apply-flow";
@@ -49,6 +52,8 @@ export default async function ApplyPage({
 }) {
   const { draft } = await searchParams;
   const [initial, access] = await Promise.all([draftDetails(draft), AccessService.get()]);
+  // A lender without its NCR number takes no applications (National Credit Act, section 40); the server refuses them too.
+  if (!mayApply(access?.licence)) redirect("/loans");
   return (
     <ApplyFlow
       initial={initial}
