@@ -60,6 +60,10 @@ next-env.d.ts
 /app/(auth)/forgot-password/forgot-password-view.tsx
 /app/(auth)/forgot-password/page.tsx
 /app/(auth)/forgot-password/use-password-reset.ts
+/app/(auth)/invite.ts
+/app/(auth)/join/join-view.tsx
+/app/(auth)/join/page.tsx
+/app/(auth)/join/use-join.ts
 /app/(auth)/login/brand-heading.ts
 /app/(auth)/login/login-view.tsx
 /app/(auth)/login/page.tsx
@@ -214,6 +218,8 @@ next-env.d.ts
 /app/services/base/visitor-call.ts
 /app/services/control/global_settings.ts
 /app/services/public/lending/quote.ts
+/app/site-chat/head/\[key\]/route.ts
+/app/site-chat/route.ts
 /app/site-shots/\[file\]/route.ts
 /app/styles/rokct-marquee.css
 /app/styles/rokct-rise.css
@@ -225,6 +231,7 @@ next-env.d.ts
 /app/templates/lending/decisionNoticeImage.ts
 /app/templates/lending/loanQuoteImage.ts
 /app/twitter-image.tsx
+/app/website-chat.json/route.ts
 /components/admin/GenericReport.tsx
 /components/custom/app-sidebar.tsx
 /components/custom/auth-form.tsx
@@ -299,6 +306,9 @@ next-env.d.ts
 /components/custom/landing/polaris-theme-classes.ts
 /components/custom/landing/polaris-theme.css
 /components/custom/landing/polaris-theme.tsx
+/components/custom/landing/site-chat-desk.ts
+/components/custom/landing/site-chat-heads.ts
+/components/custom/landing/site-chat.ts
 /components/custom/landing/site-credit.ts
 /components/custom/landing/site-frame.ts
 /components/custom/landing/site-metadata.ts
@@ -337,6 +347,9 @@ next-env.d.ts
 /components/custom/polaris-why-section.tsx
 /components/custom/session-provider.tsx
 /components/custom/site-back-to-top.ts
+/components/custom/site-chat.client.tsx
+/components/custom/site-chat.css
+/components/custom/site-chat.tsx
 /components/custom/site-credit.tsx
 /components/custom/site-frame.tsx
 /components/custom/site-shell.tsx

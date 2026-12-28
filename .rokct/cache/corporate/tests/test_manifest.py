@@ -433,7 +433,7 @@ class TestCorporateNextjs(unittest.TestCase):
         self.assertIn('import type { LoadedSection } from "@/components/custom/landing/landing-page";', src)
         self.assertIn('import { LANDING_CONFIG } from "@/components/custom/landing/landing-config";', src)
         for prop in ("id={domId}", "signupUrl={LANDING_CONFIG.signupUrl}", "loginUrl={LANDING_CONFIG.loginUrl}",
-                     "session={session}", "plans={[]}", "nav={[]}", "dataMode={dataMode}"):
+                     "session={visitor}", "plans={[]}", "nav={[]}", "dataMode={dataMode}"):
             self.assertIn(prop, src, prop)
         self.assertIn("if (sections.length === 0) return null;", src)
 

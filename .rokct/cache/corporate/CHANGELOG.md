@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.4
+
+* The cards on the about and team pages get only a signed-in person's name and email,
+  no longer the rest of the session (agent queue item 586).
+
 ## 1.8.3
 
 * usesticks.com can show its own terms, privacy policy and data agreement: a block for

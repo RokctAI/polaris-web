@@ -91,6 +91,10 @@ NEW_FILES = [
     os.path.join(AUTH_GROUP, "forgot-password", "page.tsx"),
     os.path.join(AUTH_GROUP, "forgot-password", "forgot-password-view.tsx"),
     os.path.join(AUTH_GROUP, "forgot-password", "use-password-reset.ts"),
+    os.path.join(AUTH_GROUP, "invite.ts"),
+    os.path.join(AUTH_GROUP, "join", "page.tsx"),
+    os.path.join(AUTH_GROUP, "join", "join-view.tsx"),
+    os.path.join(AUTH_GROUP, "join", "use-join.ts"),
     os.path.join(SDK_ROOT, "README.md"),
 ]
 
@@ -504,7 +508,7 @@ class TestTwoFactorSignIn(unittest.TestCase):
         node = shutil.which("node")
         self.assertIsNotNone(node, "node (22.6+) is needed to run the sign-in")
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("auth.ts", "auth.config.ts", "account-email.ts", "actions.ts", "two-factor.ts", "return-to.ts", "password-reset.ts",
+            for name in ("auth.ts", "auth.config.ts", "account-email.ts", "actions.ts", "two-factor.ts", "return-to.ts", "password-reset.ts", "invite.ts",
                          "tenant-link-one-site.ts", "tenant-link-single.ts", "platform-staff.ts"):
                 shutil.copy(os.path.join(AUTH_GROUP, name), os.path.join(tmp, name))
             shutil.copy(os.path.join(HERE, suite), os.path.join(tmp, suite))
@@ -565,11 +569,40 @@ class TestForgotPassword(unittest.TestCase):
         TestTwoFactorSignIn.run_staged(self, "password-reset.test.mts", 8)
 
 
+class TestJoin(unittest.TestCase):
+    """Agent queue item 514: the page a new person's link opens."""
+
+    def test_the_words_are_in_both_languages(self):
+        view = read(os.path.join(AUTH_GROUP, "join", "join-view.tsx"))
+        keys = set(re.findall(r't\("auth\.([a-z_]+)"\)', view))
+        words = json.loads(read(os.path.join(TEMPLATES, "app", "lib", "i18n", "sdk", "auth.json")))
+        for lang in ("en", "af"):
+            with self.subTest(lang=lang):
+                have = set(words[lang]["auth"])
+                self.assertEqual(keys - have, set())
+                self.assertEqual({k for k in have if k.startswith("join_")} - keys, set(), "words nobody shows")
+                self.assertIn("{business}", words[lang]["auth"]["join_sub"])
+                self.assertIn("{email}", words[lang]["auth"]["join_sub"])
+
+    def test_the_key_in_the_address_goes_nowhere_else(self):
+        page = read(os.path.join(AUTH_GROUP, "join", "page.tsx"))
+        self.assertIn('referrer: "no-referrer"', page)
+        self.assertIn("index: false", page)
+
+    def test_loading_shimmers(self):
+        view = read(os.path.join(AUTH_GROUP, "join", "join-view.tsx"))
+        self.assertIn("<ShimmerMark />", view)
+        self.assertNotIn("animate-spin", view)
+
+    def test_the_calls_under_node(self):
+        TestTwoFactorSignIn.run_staged(self, "join.test.mts", 7)
+
+
 class TestCountedByVisitor(unittest.TestCase):
     def test_every_call_a_stranger_can_make_goes_with_their_own_address(self):
         """Without it one guesser holds up everybody who signs in on the website (agent queue item 697)."""
         for name, calls in (("auth.ts", 1), ("tenant-link-one-site.ts", 1), ("register-provision-default.ts", 1),
-                            ("password-reset.ts", 1),
+                            ("password-reset.ts", 1), ("invite.ts", 1),
                             ("actions.ts", 2)):
             src = read(os.path.join(AUTH_GROUP, name))
             self.assertEqual(src.count("visitor: true"), calls, name)
